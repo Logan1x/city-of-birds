@@ -3,7 +3,7 @@
 // observations; the illustrations are original SVG drawings made for this site.
 // Each bird keeps its real proportions and silhouette, with caricatured colour.
 
-export type BirdModel = 'robin' | 'dove' | 'beeeater' | 'kingfisher' | 'coucal' | 'myna' | 'stilt' | 'cormorant' | 'grebe' | 'starling' | 'kite' | 'swamphen';
+export type BirdModel = 'robin' | 'dove' | 'beeeater' | 'kingfisher' | 'coucal' | 'myna' | 'stilt' | 'lapwing' | 'cormorant' | 'grebe' | 'starling' | 'kite' | 'swamphen' | 'bulbul';
 export type PaperPattern = 'roses' | 'marigold' | 'leaves' | 'spots' | 'waves' | 'lattice';
 
 export interface BirdArt {
@@ -213,6 +213,38 @@ function bodySvg(a: BirdArt): string {
         ${feathers('M158 144 C138 162 116 172 90 178 M152 158 C134 174 114 182 94 186', a.wing)}
         ${legs('M108 194 L100 228 M100 228 L80 236 M100 228 L96 242 M100 228 L116 234 M148 192 L156 226 M156 226 L138 234 M156 226 L152 240 M156 226 L176 234', a.legs, 5.5)}
         ${eye(190, 112, a.eye ?? ink)}`;
+
+    // Red-vented bulbul: slim passerine with a dark head, white rump and red vent.
+    case 'bulbul':
+      return `
+        ${fill('M100 170 C78 180 56 196 38 218 C64 208 88 194 110 182 Z', a.wing)}
+        ${feathers('M92 182 C72 193 54 205 42 216 M84 192 C68 201 54 211 44 218', a.wing)}
+        ${silhouette('M96 160 C92 140 106 124 126 120 C140 116 152 118 162 122 C170 108 186 104 198 112 C210 120 210 136 200 144 C194 149 186 151 180 152 C190 162 192 176 182 188 C168 204 136 208 114 198 C100 192 96 176 96 160 Z', a, 'M170 112 C174 100 188 98 197 106 C206 114 206 128 198 138 C190 146 178 144 172 136 C168 130 168 118 170 112 Z')}
+        ${fill('M168 108 Q170 96 180 90 Q182 100 178 108 Z', a.head ?? ink)}
+        ${fill('M118 176 C138 190 166 186 180 174 C178 192 154 202 130 198 C114 194 108 186 118 176 Z', a.belly ?? '#c39a7c')}
+        ${fill('M160 138 C166 158 154 180 126 190 C106 198 82 194 64 184 C94 182 120 174 134 158 C144 148 154 142 160 138 Z', a.wing)}
+        ${feathers('M152 148 C134 164 114 174 90 180 M146 162 C130 176 112 184 94 188', a.wing)}
+        ${ellipse(96, 178, 6, 4.5, '#f7f3e7', -35)}
+        ${ellipse(103, 193, 7, 4.5, a.accent ?? '#c8402f', -30)}
+        ${beak('M200 120 C210 120 220 124 226 128 C218 130 208 130 200 129 Z', a.beak, 'M202 126 C211 126 219 127 224 128')}
+        ${legs('M124 198 L120 220 M120 220 L110 226 M120 220 L130 226 M158 196 L162 218 M162 218 L152 224 M162 218 L172 224', a.legs, 4)}
+        ${eye(192, 116)}`;
+
+    // Red-wattled lapwing: upright wader with a black breast, red bill and long yellow legs.
+    case 'lapwing':
+      return `
+        ${fill('M94 168 C70 176 50 190 36 208 C62 198 84 186 102 176 Z', a.wing)}
+        ${silhouette('M92 158 C88 138 104 122 126 118 C140 114 152 114 162 118 C170 104 186 100 198 108 C210 116 210 132 200 140 C194 145 186 146 180 148 C192 158 196 172 186 184 C172 200 140 204 116 194 C100 186 96 172 92 158 Z', a, 'M168 110 C172 98 188 96 197 104 C206 112 206 128 197 138 C190 145 178 143 172 135 C166 127 166 118 168 110 Z')}
+        ${fill('M170 128 C184 138 190 158 184 176 C176 192 154 198 132 194 C150 184 160 168 162 150 C164 140 166 132 170 128 Z', a.head ?? ink)}
+        ${fill('M120 180 C140 192 166 188 180 176 C180 192 158 204 132 202 C116 200 110 192 120 180 Z', a.belly ?? '#f7f3e7')}
+        ${fill('M160 138 C166 158 154 180 126 190 C106 198 82 194 64 184 C94 182 120 174 134 158 C144 148 154 142 160 138 Z', a.wing)}
+        ${feathers('M152 148 C134 164 114 174 90 180 M146 162 C130 176 112 184 94 188', a.wing)}
+        ${fill('M174 118 C184 124 188 138 186 150 L178 150 C180 138 177 128 169 122 Z', '#f7f3e7')}
+        ${ellipse(196, 116, 4, 6, '#d44530')}
+        ${beak('M200 114 L236 120 L200 127 Z', a.beak, 'M202 120 L232 120')}
+        ${fill('M228 118 L236 120 L228 123 Z', ink)}
+        ${legs('M122 196 L110 236 M110 236 L98 242 M110 236 L122 242 M160 194 L168 234 M168 234 L156 240 M168 234 L180 240', a.legs, 4)}
+        ${eye(192, 112, a.eye ?? ink)}`;
   }
 }
 
@@ -260,6 +292,14 @@ export const diaryBirds: DiaryBird[] = [
     art: { model: 'dove', body: '#c78d68', head: '#d9a885', wing: '#a5684c', beak: '#4c3b37', legs: '#b05e45', accent: '#3a2a28' },
   },
   {
+    name: 'Red-vented Bulbul',
+    scientificName: 'Pycnonotus cafer',
+    where: 'Gulab Bagh · Lake Pichola',
+    note: 'A dark-headed bulbul with a white rump and a flash of red beneath the tail.',
+    paper: '#d96b4f', motif: '#7d2f22', motifAccent: '#ffd9a0', pattern: 'leaves',
+    art: { model: 'bulbul', body: '#6b4a3a', head: '#211c26', wing: '#573b2f', belly: '#c39a7c', beak: '#1e1b28', legs: '#3b3340', accent: '#c8402f' },
+  },
+  {
     name: 'Asian Green Bee-eater',
     scientificName: 'Merops orientalis',
     where: 'Jungle Safari Park',
@@ -298,6 +338,14 @@ export const diaryBirds: DiaryBird[] = [
     note: 'Long pink legs make this wader easy to pick out in shallow water.',
     paper: '#2fa9c6', motif: '#116078', motifAccent: '#ffe7a3', pattern: 'waves',
     art: { model: 'stilt', body: '#f7f3e7', head: '#272433', wing: '#292637', beak: '#292637', legs: '#e57b94', eye: '#e0503f' },
+  },
+  {
+    name: 'Red-wattled Lapwing',
+    scientificName: 'Vanellus indicus',
+    where: 'Fateh Sagar · Menar',
+    note: 'A loud, long-legged lapwing of open ground and lake edges.',
+    paper: '#4f8f6a', motif: '#235c41', motifAccent: '#ffe0a3', pattern: 'lattice',
+    art: { model: 'lapwing', body: '#8a6a4f', head: '#1c1a22', wing: '#6d513c', belly: '#f7f3e7', beak: '#d44530', legs: '#d9a13a', accent: '#f7f3e7' },
   },
   {
     name: 'Little Cormorant',

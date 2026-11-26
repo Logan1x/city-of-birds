@@ -15,7 +15,7 @@ Open the URL printed by Astro. The current workspace preview is at `http://local
 
 ## Folded bird diary
 
-`/birds-of-udaipur` is a separate carousel page: twelve birds recorded around Udaipur, each shown as an original hand-drawn SVG paper cut-out that settles onto the page as you turn to it. The Next button sits at the bottom; arrows, swipe (which follows the finger), and the page dots also turn pages. The pages stack and stay readable without JavaScript, and motion is reduced for `prefers-reduced-motion`.
+`/birds-of-udaipur` is a separate carousel page: fourteen birds recorded around Udaipur, each shown as an original hand-drawn SVG paper cut-out that settles onto the page as you turn to it. The Next button sits at the bottom; arrows, swipe (which follows the finger), and the page dots also turn pages. The pages stack and stay readable without JavaScript, and motion is reduced for `prefers-reduced-motion`.
 
 - `src/data/bird-diary.ts`: bird names, scientific names, local locations, drawings, and patterned paper tiles.
 - `src/pages/birds-of-udaipur.astro`: carousel markup and metadata.
