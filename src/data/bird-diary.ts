@@ -37,6 +37,10 @@ const ellipse = (cx: number, cy: number, rx: number, ry: number, color: string, 
 const legs = (d: string, color: string, width = 4.5) =>
   `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${width + 3}" stroke-linecap="round" stroke-linejoin="round"/>` +
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// Totipalmate foot: all four toes joined by a web, as on a cormorant.
+const webFoot = (x: number, y: number, color: string) =>
+  `<path d="M${x} ${y} L${x + 15} ${y + 4} Q${x + 12} ${y + 10} ${x + 7} ${y + 11} Q${x + 1} ${y + 11} ${x - 3} ${y + 7} Z" fill="${color}" ${stroke}/>` +
+  `<path d="M${x} ${y} L${x + 15} ${y + 4} M${x} ${y} L${x + 7} ${y + 11} M${x} ${y} L${x - 3} ${y + 7}" fill="none" stroke="${ink}" stroke-width="1.3" stroke-linecap="round"/>`;
 const eye = (cx: number, cy: number, color = ink, r = 4) =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/><circle cx="${cx + 1.3}" cy="${cy - 1.3}" r="1.2" fill="#fff8eb"/>`;
 
@@ -129,7 +133,7 @@ function bodySvg(a: BirdArt): string {
         ${silhouette('M96 140 C92 124 104 112 120 110 C132 104 144 106 152 112 C160 98 172 74 188 64 C200 56 214 60 214 74 C214 88 200 96 188 102 C178 110 172 124 168 138 C162 154 140 160 120 154 C102 148 96 146 96 140 Z', a, 'M188 66 C198 58 212 62 212 74 C212 86 200 94 188 98 C182 92 180 82 182 74 C183 70 185 68 188 66 Z')}
         ${fill('M154 126 C156 136 146 144 128 148 C112 152 92 150 78 146 C96 142 116 138 130 132 C138 130 148 128 154 126 Z', a.wing)}
         ${beak('M212 68 L250 74 L212 80 Z', a.beak, 'M214 74 L248 74')}
-        ${legs('M112 152 L90 244 M90 244 L78 250 M90 244 L102 250 M142 150 L162 242 M162 242 L150 248 M162 242 L174 248', a.legs, 3.4)}
+        ${legs('M112 152 L101 194 L104 238 M104 238 L92 244 M104 238 L116 244 M142 150 L153 192 L150 236 M150 236 L138 242 M150 236 L162 242', a.legs, 3.4)}
         ${eye(204, 70, a.eye ?? '#f7f3e7', 3.2)}`;
 
     // Little cormorant: duck-shaped body, kinked S-neck and a hooked tip.
@@ -138,7 +142,9 @@ function bodySvg(a: BirdArt): string {
         ${silhouette('M94 164 C88 146 100 134 116 132 C132 130 144 138 150 150 C160 128 172 106 188 94 C200 86 214 88 218 100 C224 114 212 124 200 126 C190 128 182 138 176 152 C170 168 152 178 130 176 C112 174 98 172 94 164 Z', a)}
         ${fill('M164 150 C170 168 158 186 134 192 C114 196 90 192 72 182 C102 182 128 174 142 160 C150 154 158 152 164 150 Z', a.wing)}
         ${beak('M217 99 C229 97 239 102 242 109 C244 113 243 118 239 121 C241 116 239 112 235 110 C229 107 222 106 217 108 Z', a.beak, 'M218 104 C226 107 232 110 236 113')}
-        ${legs('M112 176 L108 200 M144 174 L148 198', a.legs, 4)}
+        ${legs('M112 176 L110 204 M148 174 L150 202', a.legs, 4)}
+        ${webFoot(110, 204, a.legs)}
+        ${webFoot(150, 202, a.legs)}
         ${eye(210, 98)}`;
 
     // Little grebe: tiny round diving bird with a short bill and cheek patch.
@@ -180,7 +186,7 @@ function bodySvg(a: BirdArt): string {
         ${silhouette('M68 154 C64 130 84 110 112 106 C126 100 142 100 154 106 C162 94 184 90 196 102 C208 114 202 134 188 142 C180 147 172 148 164 150 C180 162 184 178 172 192 C156 210 122 212 98 200 C80 190 70 174 68 154 Z', a, 'M152 110 C156 96 178 92 190 102 C200 111 197 126 186 134 C178 140 165 138 158 131 C152 125 150 116 152 110 Z')}
         ${beak('M204 106 C226 104 240 114 238 126 C236 140 218 142 204 130 Z', a.beak, 'M206 119 C219 119 231 122 237 126')}
         ${fill('M166 130 C174 150 162 174 132 186 C110 194 82 188 62 178 C94 176 122 168 138 150 C148 140 160 134 166 130 Z', a.wing)}
-        ${legs('M108 194 L100 232 M100 232 L80 240 M100 232 L96 246 M100 232 L116 238 M148 192 L156 230 M156 230 L138 238 M156 230 L152 244 M156 230 L176 238', a.legs, 5.5)}
+        ${legs('M108 194 L100 228 M100 228 L80 236 M100 228 L96 242 M100 228 L116 234 M148 192 L156 226 M156 226 L138 234 M156 226 L152 240 M156 226 L176 234', a.legs, 5.5)}
         ${eye(190, 112)}`;
   }
 }
