@@ -194,7 +194,10 @@ export function patternUrl(bird: DiaryBird): string {
       `<path d="M${x} ${y} q22-22 42 0 q-22 22-42 0" fill="${motifAccent}"/><path d="M${x + 2} ${y} q20 0 38 0" stroke="${motif}" stroke-width="2" fill="none"/>`).join(''),
     spots: [[24, 24], [84, 24], [54, 64], [24, 104], [84, 104]].map(([cx, cy]) =>
       `<circle cx="${cx}" cy="${cy}" r="11" fill="${motifAccent}"/><circle cx="${cx}" cy="${cy}" r="4" fill="${motif}"/>`).join(''),
-    waves: [12, 48, 84, 120].map(y =>
+    // Rows stay inside the tile and repeat at even spacing, so the last row
+    // and the first row of the next tile are one gap apart. A row sitting on
+    // the tile edge gets clipped and leaves a visible band across the paper.
+    waves: [12, 42, 72, 102].map(y =>
       `<path d="M-10 ${y} q15-12 30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="${motifAccent}" stroke-width="7" stroke-linecap="round"/>`).join(''),
     lattice: `${[0, 60, 120].map(x => [0, 60, 120].map(y => `<path d="M${x + 30} ${y} L${x + 60} ${y + 30} L${x + 30} ${y + 60} L${x} ${y + 30} Z" fill="none" stroke="${motifAccent}" stroke-width="5"/>`).join('')).join('')}`,
   };
