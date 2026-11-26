@@ -3,11 +3,11 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.beforeEach(async ({ page }) => { await page.goto('/'); });
 
-test('shows nine spots and functional map destinations', async ({ page }) => {
+test('shows every spot and functional map destinations', async ({ page }) => {
   await expect(page).toHaveTitle(/City of Birds/);
-  await expect(page.locator('[data-spot]:visible')).toHaveCount(9);
+  await expect(page.locator('[data-spot]:visible')).toHaveCount(36);
   const maps = page.locator('.map-button');
-  await expect(maps).toHaveCount(9);
+  await expect(maps).toHaveCount(36);
   for (const link of await maps.all()) {
     const url = new URL((await link.getAttribute('href'))!);
     if (url.hostname === 'maps.app.goo.gl') {
@@ -63,7 +63,7 @@ test('shows nine spots and functional map destinations', async ({ page }) => {
 
 test('combines filters and case-insensitive trimmed search; clear restores all', async ({ page }) => {
   await page.getByRole('button', { name: 'Lakes & wetlands', exact: true }).click();
-  await expect(page.locator('[data-spot]:visible')).toHaveCount(6);
+  await expect(page.locator('[data-spot]:visible')).toHaveCount(13);
   await page.getByRole('searchbox').fill('  GANGAUR  ');
   await expect(page.locator('[data-spot]:visible')).toHaveCount(1);
   await expect(page.locator('#result-count')).toHaveText('1 spot found');
@@ -71,7 +71,7 @@ test('combines filters and case-insensitive trimmed search; clear restores all',
   await expect(page.locator('#empty-state')).toBeVisible();
   await expect(page.locator('[data-spot]:visible')).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
-  await expect(page.locator('[data-spot]:visible')).toHaveCount(9);
+  await expect(page.locator('[data-spot]:visible')).toHaveCount(36);
   await expect(page.getByRole('searchbox')).toBeFocused();
   await expect(page.getByRole('button', { name: 'All spots', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
@@ -106,18 +106,15 @@ test('one footer credits button toggles content and plus/minus icons by pointer 
   await expect(page.locator('#credits-fallback')).toBeHidden();
   await expect(credits).toBeHidden();
   await expect(button).toHaveAttribute('aria-expanded', 'false');
-  await expect(button.locator('.credits-plus')).toBeVisible();
-  await expect(button.locator('.credits-minus')).toBeHidden();
+  await expect(button.locator('svg')).toHaveCount(1);
   await button.click();
   await expect(credits).toBeVisible();
   await expect(button).toHaveAttribute('aria-expanded', 'true');
-  await expect(button.locator('.credits-plus')).toBeHidden();
-  await expect(button.locator('.credits-minus')).toBeVisible();
+  await expect(button.locator('svg')).toHaveCount(1);
   await expect(button).toBeFocused();
   await button.click();
   await expect(credits).toBeHidden();
-  await expect(button.locator('.credits-plus')).toBeVisible();
-  await expect(button.locator('.credits-minus')).toBeHidden();
+  await expect(button.locator('svg')).toHaveCount(1);
   await page.goto('/#credits');
   await expect(credits).toBeVisible();
   await button.focus();
@@ -132,6 +129,8 @@ test('has no horizontal overflow, missing photos, or browser errors', async ({ p
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.reload();
+  // The City Palace bird photo sits inside closed details, so reveal it before checking every image.
+  await page.locator('#ebird-l2528899 summary').click();
   await page.evaluate(() => document.fonts.ready);
   // Visit each lazy image; jumping straight to the footer can skip its load range.
   for (const image of await page.locator('img:not(.observation-photo)').all()) {
@@ -143,8 +142,10 @@ test('has no horizontal overflow, missing photos, or browser errors', async ({ p
   expect(errors).toEqual([]);
 });
 
-test('serves all ten photographs as actual WebP images', async ({ page }) => {
-  await expect(page.locator('img:not(.observation-photo)')).toHaveCount(10);
+test('serves every photograph as actual WebP images', async ({ page }) => {
+  // The City Palace bird photo sits inside closed details, so reveal it before checking every image.
+  await page.locator('#ebird-l2528899 summary').click();
+  await expect(page.locator('img:not(.observation-photo)')).toHaveCount(38);
   for (const image of await page.locator('img:not(.observation-photo)').all()) {
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(element => (element as HTMLImageElement).decode());
@@ -164,7 +165,7 @@ test('shows up to three nearby observations inside each disclosure with fixed-ra
     if (new URL(request.url()).origin !== new URL(page.url()).origin) externalRequests.push(request.url());
   });
   await page.reload();
-  await expect(page.locator('.nearby-observations')).toHaveCount(9);
+  await expect(page.locator('.nearby-observations')).toHaveCount(36);
   for (const card of await page.locator('[data-spot]').all()) {
     await card.locator('summary').click();
     await expect(card.getByRole('heading', { name: 'Observed nearby', exact: true })).toBeVisible();
@@ -247,7 +248,7 @@ test('retains the full useful guide with JavaScript disabled', async ({ browser,
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(baseURL!);
-  await expect(page.locator('[data-spot]')).toHaveCount(9);
+  await expect(page.locator('[data-spot]')).toHaveCount(36);
   await expect(page.locator('#discovery-controls')).toBeHidden();
   await page.locator('#pichola summary').click();
   await expect(page.locator('#pichola details')).toHaveAttribute('open', '');

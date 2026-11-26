@@ -22,6 +22,7 @@ const imageWidths = spot.image
     {spot.image ? <Image src={spot.image} alt={spot.imageAlt ?? spot.name} widths={imageWidths} sizes="(max-width: 639px) calc(100vw - 56px), (max-width: 999px) 44vw, 350px" width={spot.image.width} height={spot.image.height} format="webp" loading="lazy" style={`object-position: ${spot.imagePosition ?? 'center'}`} /> : <div class="placeholder-art"><Icon name={spot.category === 'lake' ? 'water' : 'leaf'} size={62} /><span>Location photo coming soon</span><small>Illustration, not a photograph</small></div>}
     <span class="habitat-label"><Icon name={spot.category === 'lake' ? 'water' : 'leaf'} size={15} />{spot.habitat}</span>
     {spot.closure && <span class="closure-note">{spot.closure}</span>}
+    {spot.tag && <span class="card-tag">{spot.tag}</span>}
   </div>
   <div class="card-body">
     <p class="card-area"><Icon name="pin" size={14} />{spot.area}</p>
@@ -36,6 +37,10 @@ const imageWidths = spot.image
         <NearbyObservations spotId={spot.id} center={spot.mapCoordinates} />
         <h4>{spot.birds.length ? 'Birds recorded nearby' : 'Birding notes'}</h4>
         {spot.birds.length > 0 && <p class="bird-names">{spot.birds.join(', ')}</p>}
+        {spot.birdPhoto && <figure class="bird-photo-credit">
+          <Image src={spot.birdPhoto.image} alt={spot.birdPhoto.alt} width={spot.birdPhoto.image.width} height={spot.birdPhoto.image.height} loading="lazy" />
+          <figcaption><a href={spot.birdPhoto.url} target="_blank" rel="noopener noreferrer">{spot.birdPhoto.label} · {spot.birdPhoto.author}</a> · <a href={spot.birdPhoto.licenseUrl} target="_blank" rel="noopener noreferrer">{spot.birdPhoto.license}</a>.</figcaption>
+        </figure>}
         <p>{spot.birdNote}</p>
         <h4>Before you go</h4>
         <p>{spot.access}</p>

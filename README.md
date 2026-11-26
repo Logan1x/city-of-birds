@@ -49,7 +49,7 @@ Cards remain readable, expandable, and linked to Maps without JavaScript. Search
 
 This site is for the local City of Birds community, especially new members looking for places to go birding. Members supplied and visited the locations, as confirmed by the owner. Write for fellow group members, not tourists or a general travel audience. Do not restore source-check dates, tour-operator disclaimers, or claims that locations have not been visited. Keep practical safety advice, the Sunday closure, and photo attribution/licences. Bird notes are based on local observations; Rajasthan Tourism is not a source for the group’s information.
 
-The collection has nine spots: Roop Sagar, Jungle Safari Park, Udaan Park, Menar Wetland Complex, Nela Talab, Jogi Talab, Fateh Sagar, Lake Pichola, and Gulab Bagh. Roop Sagar uses the owner-shared Google Maps URL directly: the redirect could not be reached during this update, so no coordinates or inspected entrance are asserted. Its owner-supplied photo shows the lake framed by a palm tree and brick wall; the original photographer and reuse licence were not specified. The earlier five additions retain their original shared URLs in their sources; their coordinates come from the resolved place marker (`!3d` / `!4d`), not the map viewport center. Menar is explicitly labelled as outside Udaipur city.
+The core member-shared collection has nine spots: Roop Sagar, Jungle Safari Park, Udaan Park, Menar Wetland Complex, Nela Talab, Jogi Talab, Fateh Sagar, Lake Pichola, and Gulab Bagh. Roop Sagar uses the owner-shared Google Maps URL directly: the redirect could not be reached during this update, so no coordinates or inspected entrance are asserted. Its owner-supplied photo shows the lake framed by a palm tree and brick wall; the original photographer and reuse licence were not specified. The earlier five additions retain their original shared URLs in their sources; their coordinates come from the resolved place marker (`!3d` / `!4d`), not the map viewport center. Menar is explicitly labelled as outside Udaipur city.
 
 Menar has a CC BY photograph of a spoonbill recorded at Menar Lake, credited to Mathieu Soetens. Udaan Park uses the portrait photo supplied by the user in chat (originally JPEG despite the attachment’s `.png` name); its original photographer and reuse licence were not specified, so no CC licence is asserted. Original files are preserved in `originals/`; active images are cropped and optimized WebP copies in `src/assets/`.
 
@@ -57,7 +57,9 @@ Jungle Safari Park uses the user-supplied landscape photo of its pavilion, lawn,
 
 Nela Talab uses the user-supplied portrait photo of its lakeside promenade, railings, and hills; the original photographer and reuse licence were not specified. The crop prioritises the promenade and water rather than the bright sky.
 
-Jogi Talab uses the user-supplied square image of palm trees reflected in the lake; the original photographer and reuse licence were not specified. All nine spot cards have location photos.
+Jogi Talab uses the user-supplied square image of palm trees reflected in the lake; the original photographer and reuse licence were not specified.
+
+The public eBird hotspot cards use member-supplied photos for 26 places, including Badi Talab, Udai Sagar, Bagdarah Nature Park, Sajjangarh Wildlife Sanctuary, Govardhan Sagar, Chirwa village pond, Karni Mata, Mewar Biodiversity Park, Pahada lake, Swaroop Sagar, Dudh Talai, Shilpgram, Fateh Garh and the Royal Cemetery. The Taj Aravali Resort, Hotel Trident Udaipur and Dilip Niwas Homestay cards carry a “Check nearby” tag and copy explaining that birding is in the surrounding public area, not the private property. Lake Taj Lake Palace, CTAE, Sajjangarh WLS–Monsoon Palace and Lakshman Sagar, Nauwa were removed at the group’s request. These newly added card photos are member-supplied and carry a photo note rather than a credit; the earlier CC-licensed photos keep their attribution.
 
 No species lists have been invented for the member-supplied additions. The original three cards retain linked local bird observations. Card notes direct new members to the group for recent sightings and help with visits. Suggested-time and season rows were removed from every card at the user’s request. The Sunday closure is a compact photo badge, not a separate row.
 
@@ -79,6 +81,7 @@ Do not add sensitive nesting coordinates, captive birds as wild sightings, unver
 | `src/assets/nela-talab.webp` | User-supplied Nela Talab photo | Original photographer and reuse licence not specified; do not infer a Creative Commons licence |
 | `src/assets/jogi-talab.webp` | User-supplied Jogi Talab photo | Original photographer and reuse licence not specified; do not infer a Creative Commons licence |
 | `src/assets/roop-sagar.webp` | User-supplied Roop Sagar photo | Original photographer and reuse licence not specified; do not infer a Creative Commons licence |
+| 26 eBird hotspot photos, `badi-talab.webp` to `royal-cemetery.webp` | User-supplied photos for the named hotspots | Original photographers and reuse licences not specified; do not infer a Creative Commons licence |
 
 Photos are resized, compressed, and cropped for display under their respective licenses. ShareAlike applies to the images carrying that condition; the Menar image is CC BY. Attribution is also available in the page. Images show the named lake or garden, not necessarily its linked entrance. The Menar image shows one bird observation, not a full species checklist. The hero shows a bird recorded in Udaipur, not a promised sighting at any card’s map pin.
 
@@ -86,7 +89,7 @@ Barlow Condensed and DM Sans are self-hosted through Fontsource under the SIL Op
 
 ## Image optimization
 
-All ten photographs (nine cards and the hero) use WebP source files. Original uploads/downloads are archived under `originals/`, outside the deploy output. Card crops are prepared at a 1.6:1 ratio using their chosen focal points, so unused portrait pixels are not downloaded. The hero keeps its full composition. No source is enlarged; Astro generates responsive WebP variants, with eager loading for the hero and lazy loading for cards. Hashed `/_astro/` assets get one-year immutable browser caching through `public/_headers`.
+Every card photograph and the hero use WebP source files. Original uploads/downloads are archived under `originals/`, outside the deploy output. Card crops are prepared at a 1.6:1 ratio using their chosen focal points, so unused portrait pixels are not downloaded. The hero keeps its full composition. No source is enlarged; Astro generates responsive WebP variants, with eager loading for the hero and lazy loading for cards. Hashed `/_astro/` assets get one-year immutable browser caching through `public/_headers`.
 
 Regenerate the active WebP files from the archived originals:
 

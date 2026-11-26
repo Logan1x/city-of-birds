@@ -103,7 +103,8 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 3.3rem; color: va
 .card-area { display: flex; align-items: center; gap: 5px; font-size: 0.66rem; color: var(--muted); }
 .card-body h3 { font-family: var(--display); font-weight: 700; color: var(--indigo); font-size: 2.2rem; line-height: 1.05; margin-top: 8px; }
 .card-description { font-size: 0.8rem; line-height: 1.75; margin-top: 13px; min-height: 89px; }
-.closure-note { position: absolute; top: 12px; right: 12px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 999px; background: var(--cream); color: var(--ink); font-size: .65rem; font-weight: 600; line-height: 1.5; }
+.closure-note, .card-tag { position: absolute; top: 12px; right: 12px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 999px; background: var(--cream); color: var(--ink); font-size: .65rem; font-weight: 600; line-height: 1.5; }
+.card-tag { background: #f4c95d; }
 .map-button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 47px; margin-top: 23px; border-radius: 10px; background: var(--lavender); color: var(--indigo-deep); text-decoration: none; font-size: 0.76rem; font-weight: 600; }
 .map-button svg:last-child { margin-left: auto; margin-right: 12px; }
 .map-button svg:first-child { margin-left: 12px; }
@@ -123,6 +124,9 @@ summary::-webkit-details-marker { display: none; }
 .details-body li + li { margin-top: 7px; }
 .details-body a { color: var(--indigo-deep); }
 .photo-credit { font-size: 0.65rem; color: var(--muted); }
+.bird-photo-credit { margin-block: 14px; }
+.bird-photo-credit img { display: block; width: min(100%, 240px); max-height: 220px; object-fit: cover; border-radius: 10px; }
+.bird-photo-credit figcaption { margin-top: 5px; color: var(--muted); font-size: 0.65rem; line-height: 1.5; }
 .nearby-observations { margin-block: 6px 20px; }
 .nearby-observations .observation-context, .observation-status { color: var(--muted); font-size: .66rem; }
 .details-body .observation-list { list-style: none; padding: 0; margin-block: 14px; display: grid; gap: 14px; }
