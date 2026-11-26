@@ -142,6 +142,7 @@ function bodySvg(a: BirdArt): string {
         ${fill('M164 126 C172 124 178 128 176 136 C170 140 162 136 160 130 Z', a.accent ?? '#e8c68c')}
         ${fill('M154 140 C160 158 148 176 124 182 C104 186 82 180 68 172 C96 172 120 166 134 154 C142 148 150 144 154 140 Z', a.wing)}
         ${fill('M180 124 L206 130 L180 136 Z', a.beak)}
+        ${legs('M146 186 L144 203 M144 203 Q136 205 131 211 M144 203 L143 212 M144 203 Q151 206 155 211 M166 182 L170 199 M170 199 Q162 201 157 207 M170 199 L169 208 M170 199 Q177 202 181 207', a.legs, 3.6)}
         ${eye(168, 124)}`;
 
     // Rosy starling: compact starling with a short pointed crest.
