@@ -60,6 +60,8 @@ img { display: block; max-width: 100%; outline: 1px solid rgba(0, 0, 0, 0.1); ou
 .button-indigo { background: var(--indigo); color: var(--white); }
 .pressable { transition: transform 120ms var(--ease-out), background-color 150ms ease, color 150ms ease; }
 .pressable[data-pressed='true'] { transform: scale(0.96); }
+.hero-diary-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; color: var(--cream); font-size: 0.78rem; font-weight: 500; text-underline-offset: 4px; }
+.hero-diary-link:hover { text-decoration: underline; }
 .hero-footnote { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 0.72rem; color: var(--cream); }
 .hero-figure { width: 100%; max-width: 445px; justify-self: end; padding-top: 3px; }
 .photo-frame { padding: 9px 9px 0; border-radius: 210px 210px 18px 18px; background: var(--cream); transform: rotate(3deg); box-shadow: 0 8px 0 rgba(36,33,61,.12); }
@@ -201,7 +203,7 @@ summary::-webkit-details-marker { display: none; }
   .brand-descriptor { font-size: 0.54rem; margin-top: 6px; }
   .site-header nav { gap: 14px; }
   .site-header nav a { font-size: 0.72rem; }
-  .site-header nav a:last-child { display: none; }
+  .site-header nav .nav-secondary { display: none; }
   .hero { grid-template-columns: 1fr; padding-top: 30px; padding-bottom: 43px; gap: 40px; }
   .hero-copy { max-width: 520px; }
   .hero h1 { font-size: clamp(3.9rem, 11vw, 5.4rem); line-height: 1; }

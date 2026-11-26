@@ -13,6 +13,16 @@ npm run dev
 
 Open the URL printed by Astro. The current workspace preview is at `http://localhost:4323`; Astro may pick another port if that port is occupied.
 
+## Folded bird diary
+
+`/birds-of-udaipur` is a separate carousel page: twelve birds recorded around Udaipur, each shown as an original hand-drawn SVG paper cut-out that unfolds across a central crease when its page opens. The Next button sits at the bottom; arrows, swipe, and the page dots also turn pages. The pages stack and stay readable without JavaScript, and motion is disabled for `prefers-reduced-motion`.
+
+- `src/data/bird-diary.ts`: bird names, scientific names, local locations, drawings, and patterned paper tiles.
+- `src/pages/birds-of-udaipur.astro`: carousel markup and metadata.
+- `src/styles/bird-diary.css` and `src/scripts/bird-diary.ts`: fold animation and page turning.
+
+The illustrations are original vector artwork, so no photo licences apply to this page. Bird names and locations follow the community observations already used in the guide.
+
 ## Check and test
 
 ```sh

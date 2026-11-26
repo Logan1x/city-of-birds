@@ -1,0 +1,103 @@
+---
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '../styles/global.css';
+import '../styles/bird-diary.css';
+import Icon from '../components/Icon.astro';
+import { diaryBirds, birdSvg, patternUrl } from '../data/bird-diary';
+
+const canonical = Astro.site ? new URL('/birds-of-udaipur/', Astro.site) : undefined;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#fff8eb" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="A folded field diary of twelve birds recorded around Udaipur. Turn the page to open each hand-drawn paper cut-out." />
+    <title>Birds of Udaipur — a folded field diary</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Birds of Udaipur — a folded field diary" />
+    <meta property="og:description" content="Twelve birds, one little book. Turn the page to open each paper cut-out." />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={Astro.site ? new URL('/social-card.png', Astro.site) : '/social-card.png'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Birds of Udaipur field diary" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="diary-page">
+    <a href="#diary-main" class="skip-link">Skip to the diary</a>
+    <header class="diary-header container">
+      <a class="brand" href="/">
+        <span class="brand-mark"><Icon name="bird" size={33} /></span>
+        <span class="brand-name">City of Birds<span class="brand-descriptor">Our community’s birding spots</span></span>
+      </a>
+      <a class="header-back" href="/">Back to the guide <Icon name="arrow" size={16} /></a>
+    </header>
+
+    <main id="diary-main">
+      <section class="diary-intro container" aria-labelledby="diary-title">
+        <p class="diary-eyebrow">Udaipur · a folded field diary</p>
+        <h1 id="diary-title">Twelve birds.<br />One little book.</h1>
+        <p class="intro-copy">Press next to turn the page. Each bird is a paper cut-out that opens like a fold in a diary.</p>
+      </section>
+
+      <section class="carousel container" aria-roledescription="carousel" aria-label="Birds of Udaipur field diary">
+        <div class="carousel-stage" id="diary-stage">
+          {diaryBirds.map((bird, index) => (
+            <div
+              class:list={['diary-slide', index === 0 && 'is-active']}
+              data-index={index}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${diaryBirds.length}: ${bird.name}`}
+            >
+              <div class="paper" style={`--paper: ${bird.paper}; --pattern: ${patternUrl(bird)};`}>
+                <div class="paper-fold" aria-hidden="true"></div>
+                <div class="bird-stage" aria-hidden="true">
+                  <div class="bird-cutout">
+                    <div class="bird-half bird-half--left" set:html={birdSvg(bird.art)}></div>
+                    <div class="bird-half bird-half--right" set:html={birdSvg(bird.art)}></div>
+                  </div>
+                </div>
+              </div>
+              <div class="bird-caption">
+                <span class="page-no">{String(index + 1).padStart(2, '0')} / {String(diaryBirds.length).padStart(2, '0')}</span>
+                <h2>{bird.name}</h2>
+                <p class="sci-name">{bird.scientificName}</p>
+                <p class="bird-note"><Icon name="pin" size={14} /> {bird.where}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="carousel-controls">
+          <button class="nav-button nav-button--prev" type="button" aria-label="Previous bird" data-prev>←</button>
+          <div class="progress" role="group" aria-label="Choose a bird">
+            {diaryBirds.map((bird, index) => (
+              <button class="progress-button" type="button" data-go={index} aria-label={`Bird ${index + 1}: ${bird.name}`} aria-current={index === 0 ? 'true' : 'false'}></button>
+            ))}
+          </div>
+          <button class="nav-button nav-button--next" type="button" data-next>
+            <span data-next-label>Next bird</span><span class="arrow-glyph" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="carousel-hint">Swipe the page or use the ← → keys to turn it.</p>
+        <p class="sr-only" id="diary-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </main>
+
+    <footer class="diary-footer container">
+      <p>Bird names and locations come from City of Birds observations around Udaipur. Paper cut-outs drawn for this diary. <a href="/">Back to the birding guide</a>.</p>
+    </footer>
+
+    <script src="../scripts/bird-diary.ts"></script>
+  </body>
+</html>
