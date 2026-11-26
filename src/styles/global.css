@@ -111,6 +111,7 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 3.3rem; color: va
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .spot-details summary { min-height: 47px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+.spot-details summary svg { transition: transform 160ms var(--ease-out); }
 .spot-details[open] summary { color: var(--indigo); }
 .spot-details[open] summary svg { transform: rotate(45deg); }
 .details-body { padding-bottom: 16px; font-size: 0.74rem; line-height: 1.75; overflow-wrap: anywhere; }
@@ -163,8 +164,8 @@ summary::-webkit-details-marker { display: none; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; border-top: 1px solid rgba(85,73,222,.16); padding-top: 22px; margin-top: 30px; color: var(--muted); font-size: 0.64rem; line-height: 1.8; }
 .footer-bottom > a, .credits-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: var(--indigo); }
 .credits-toggle { border: 0; padding: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; }
-.credits-toggle[aria-expanded="false"] .credits-minus, .credits-toggle[aria-expanded="true"] .credits-plus { display: none; }
-.credits-toggle svg { flex-shrink: 0; }
+.credits-toggle svg { flex-shrink: 0; transition: transform 160ms var(--ease-out); }
+.credits-toggle[aria-expanded='true'] svg { transform: rotate(45deg); }
 .credits { margin-top: 10px; }
 .credits-body { max-width: 760px; font-size: 0.75rem; line-height: 1.8; color: var(--muted); padding-block: 10px 16px; }
 .credits-body p + p { margin-top: 12px; }
@@ -254,6 +255,7 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .pressable { transition: background-color 100ms ease, color 100ms ease; }
   .pressable[data-pressed='true'] { transform: none; }
+  .spot-details summary svg, .credits-toggle svg { transition: none; }
 }
 @media (forced-colors: active) {
   .spot-card, .map-button, .button, .filter-button, .search-field { border: 1px solid ButtonText; }

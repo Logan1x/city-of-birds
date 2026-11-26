@@ -1,5 +1,5 @@
-// Progressive enhancement for the folded bird diary carousel.
-// Without this script the pages stack and are all readable, fully unfolded.
+// Progressive enhancement for the bird diary carousel.
+// Without this script the pages stack and are all readable.
 
 const slides = Array.from(document.querySelectorAll<HTMLElement>('.diary-slide'));
 const carousel = document.querySelector<HTMLElement>('.carousel');
@@ -25,10 +25,13 @@ if (slides.length && carousel && stage && nextButton && prevButton) {
     index = nextIndex;
     ready = true;
 
+    // Keep the page travelling the way it was asked to: forward reads
+    // left-to-right, back mirrors it.
+    stage.dataset.direction = target < previousIndex ? 'back' : 'forward';
+
     slides.forEach((slide, i) => {
       const active = i === index;
       slide.classList.toggle('is-active', active);
-      slide.classList.toggle('is-unfolded', active);
       slide.classList.toggle('is-leaving', i === previousIndex && !active);
       if (active) {
         slide.removeAttribute('inert');
@@ -43,7 +46,7 @@ if (slides.length && carousel && stage && nextButton && prevButton) {
     if (nextLabel) nextLabel.textContent = index === slides.length - 1 ? 'First bird' : 'Next bird';
     if (liveStatus) liveStatus.textContent = `Page ${index + 1} of ${slides.length}. ${nameOf(slides[index])}.`;
 
-    window.setTimeout(() => slides[previousIndex]?.classList.remove('is-leaving'), 800);
+    window.setTimeout(() => slides[previousIndex]?.classList.remove('is-leaving'), 500);
   };
 
   nextButton.addEventListener('click', () => show(index + 1));
@@ -60,25 +63,62 @@ if (slides.length && carousel && stage && nextButton && prevButton) {
     }
   });
 
+  // Swipe: the page follows the finger while it moves, then either advances
+  // or settles back. Vertical gestures are left to the browser to scroll.
+  const DRAG_LIMIT = 48;
+  const DRAG_RATIO = 0.35;
+  const SWIPE_THRESHOLD = 50;
   let startX = 0;
   let startY = 0;
-  let tracking = false;
+  let pointerId: number | null = null;
+  let dragging = false;
+
+  const setDrag = (value: number) => stage.style.setProperty('--drag', `${value}px`);
+  const settle = () => {
+    stage.classList.remove('is-dragging');
+    setDrag(0);
+  };
+
   stage.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     startX = event.clientX;
     startY = event.clientY;
-    tracking = true;
+    pointerId = event.pointerId;
+    dragging = false;
   });
-  stage.addEventListener('pointerup', (event) => {
-    if (!tracking) return;
-    tracking = false;
+
+  stage.addEventListener('pointermove', (event) => {
+    if (pointerId === null || event.pointerId !== pointerId) return;
     const dx = event.clientX - startX;
     const dy = event.clientY - startY;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
-    show(index + (dx < 0 ? 1 : -1));
+    if (!dragging) {
+      // Let a vertical or barely-there gesture go, so taps and scrolling win.
+      if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(dy)) return;
+      dragging = true;
+      stage.classList.add('is-dragging');
+    }
+    setDrag(Math.max(-DRAG_LIMIT, Math.min(DRAG_LIMIT, dx * DRAG_RATIO)));
   });
-  stage.addEventListener('pointercancel', () => { tracking = false; });
 
-  // Give the browser a frame with the pages folded, then open the first one.
+  stage.addEventListener('pointerup', (event) => {
+    if (pointerId === null) return;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    pointerId = null;
+    settle();
+    if (dragging && Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
+      show(index + (dx < 0 ? 1 : -1));
+    }
+    dragging = false;
+  });
+
+  stage.addEventListener('pointercancel', () => {
+    pointerId = null;
+    dragging = false;
+    settle();
+  });
+
+  // Commit the hidden state first so the first page actually animates in.
+  void stage.offsetHeight;
   show(0);
 }
