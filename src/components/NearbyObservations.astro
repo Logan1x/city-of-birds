@@ -5,6 +5,16 @@ import Icon from './Icon.astro';
 interface Props { spotId: string; center?: string }
 const { spotId, center } = Astro.props;
 const nearby = nearbyObservations(spotId, center);
+const memberHotspots: Record<string, string> = {
+  'jungle-safari-park': 'L3326360',
+  'fateh-sagar': 'L4718989',
+  pichola: 'L2528905',
+  'jogi-talab': 'L6469497',
+  'gulab-bagh': 'L5380258',
+  'nela-talab': 'L6450293',
+};
+const hotspotId = spotId.startsWith('ebird-') ? spotId.slice(6).toUpperCase() : memberHotspots[spotId];
+const ebirdUrl = hotspotId ? `https://ebird.org/hotspot/${hotspotId}` : null;
 const qualityLabels = { research: 'Research grade', needs_id: 'Needs ID', casual: 'Casual' };
 const dateLabel = (date: string) => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(date));
 ---
@@ -25,6 +35,7 @@ const dateLabel = (date: string) => new Intl.DateTimeFormat('en-IN', { day: 'num
       </ul>
       <p class="observation-context">Identifications may change, especially for Needs ID and casual records. Dates are sighting dates; nearby records may be outside this spot. Photo thumbnails are resized and cropped.</p>
     </> : <p>{nearby.status === 'unavailable' ? 'iNaturalist observations aren’t available right now.' : 'No matching photo observations within 1 km yet. Ask the group about recent sightings.'}</p>}
-    {nearby.searchUrl && <a class="observation-search" href={nearby.searchUrl} target="_blank" rel="noopener noreferrer">Browse this 1 km area on iNaturalist<span class="sr-only"> (opens a new tab)</span> ↗</a>}
+    {ebirdUrl ? <a class="observation-search" href={ebirdUrl} target="_blank" rel="noopener noreferrer">View this hotspot on eBird<span class="sr-only"> (opens a new tab)</span> ↗</a>
+      : nearby.searchUrl && <a class="observation-search" href={nearby.searchUrl} target="_blank" rel="noopener noreferrer">Browse this 1 km area on iNaturalist<span class="sr-only"> (opens a new tab)</span> ↗</a>}
   </>}
 </section>

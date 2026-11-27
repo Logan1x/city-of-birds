@@ -159,7 +159,7 @@ test('serves every photograph as actual WebP images', async ({ page }) => {
   }
 });
 
-test('shows up to three nearby observations inside each disclosure with fixed-radius links and photo credits', async ({ page }) => {
+test('shows up to three nearby observations with eBird hotspot links or fixed-radius iNaturalist links', async ({ page }) => {
   const externalRequests: string[] = [];
   page.on('request', request => {
     if (new URL(request.url()).origin !== new URL(page.url()).origin) externalRequests.push(request.url());
@@ -170,9 +170,15 @@ test('shows up to three nearby observations inside each disclosure with fixed-ra
     await card.locator('summary').click();
     await expect(card.getByRole('heading', { name: 'Observed nearby', exact: true })).toBeVisible();
     expect(await card.locator('.observation-list li').count()).toBeLessThanOrEqual(3);
-    if (await card.getAttribute('id') === 'roop-sagar') {
+    const id = (await card.getAttribute('id'))!;
+    const ebirdMemberSpots = ['jungle-safari-park', 'fateh-sagar', 'pichola', 'jogi-talab', 'gulab-bagh', 'nela-talab'];
+    if (id === 'roop-sagar') {
       await expect(card.locator('.observation-context').first()).toHaveText('Selected by our members · iNaturalist');
       await expect(card.locator('.observation-search')).toHaveCount(0);
+    } else if (id.startsWith('ebird-') || ebirdMemberSpots.includes(id)) {
+      await expect(card.locator('.observation-search')).toHaveAttribute('href', /^https:\/\/ebird\.org\/hotspot\/L\d+$/);
+      await expect(card.locator('.observation-search')).toHaveAttribute('target', '_blank');
+      await expect(card.locator('.observation-search')).toContainText('eBird');
     } else {
       const url = new URL((await card.locator('.observation-search').getAttribute('href'))!);
       expect(url.origin).toBe('https://www.inaturalist.org');
