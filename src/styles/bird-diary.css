@@ -40,10 +40,12 @@ body.diary-page.js-enabled .diary-footer { flex: 0 0 auto; }
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: clamp(56px, 8vh, 76px);
+  min-height: 113px;
   padding-top: env(safe-area-inset-top, 0px);
 }
-.diary-header .brand-mark { color: #b3297a; }
+@media (max-width: 739px) {
+  .diary-header { min-height: 94px; gap: 12px; }
+}
 .header-back {
   display: inline-flex;
   align-items: center;
@@ -347,8 +349,6 @@ body.diary-page.js-enabled .diary-footer { flex: 0 0 auto; }
 .carousel-hint { display: none; }
 
 @media (max-width: 620px) {
-  .diary-header { min-height: 56px; }
-  .diary-header .brand-descriptor { display: none; }
   .diary-intro { padding-block: 8px 6px; }
   .diary-intro h1 { font-size: clamp(1.9rem, 9vw, 3rem); }
   .intro-copy { font-size: 0.74rem; }
