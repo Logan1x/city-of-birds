@@ -326,7 +326,10 @@ body.diary-page.js-enabled .diary-footer { flex: 0 0 auto; }
   font-size: 0.62rem;
   color: var(--muted);
 }
+.carousel-hint svg { display: inline-block; vertical-align: -2px; margin-inline: 2px; }
+.carousel-hint .hint-arrow--left { transform: rotate(180deg); }
 .diary-footer {
+  text-align: center;
   padding: clamp(8px, 1.4vh, 14px) 0 clamp(10px, 1.8vh, 18px);
   border-top: 1px solid rgba(85, 73, 222, 0.12);
   margin-top: clamp(8px, 1.4vh, 14px);
