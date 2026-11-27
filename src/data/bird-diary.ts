@@ -1,4 +1,4 @@
-// Content and hand-drawn paper-cut artwork for the /birds-of-udaipur diary.
+// Content and hand-drawn paper-cut artwork for the /birds page.
 // Bird names, scientific names and locations come from the community's own
 // observations; the illustrations are original SVG drawings made for this site.
 // Each bird keeps its real proportions and silhouette, with caricatured colour.
