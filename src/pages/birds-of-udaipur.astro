@@ -44,7 +44,6 @@ const canonical = Astro.site ? new URL('/birds-of-udaipur/', Astro.site) : undef
 
     <main id="diary-main">
       <section class="diary-intro container" aria-labelledby="diary-title">
-        <p class="diary-eyebrow">Fourteen birds</p>
         <h1 id="diary-title">Birds of Udaipur.</h1>
       </section>
 
@@ -64,10 +63,9 @@ const canonical = Astro.site ? new URL('/birds-of-udaipur/', Astro.site) : undef
                 </div>
               </div>
               <div class="bird-caption">
-                <span class="page-no">{String(index + 1).padStart(2, '0')} / {String(diaryBirds.length).padStart(2, '0')}</span>
                 <h2>{bird.name}</h2>
-                <p class="sci-name">{bird.scientificName}</p>
-                <p class="bird-note"><Icon name="pin" size={14} /> {bird.where}</p>
+                <p class="local-name">{bird.localName}</p>
+                <p class="bird-facts">{bird.note}</p>
               </div>
             </div>
           ))}

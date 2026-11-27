@@ -20,6 +20,7 @@ export interface BirdArt {
 
 export interface DiaryBird {
   name: string;
+  localName: string;
   scientificName: string;
   where: string;
   note: string;
@@ -248,8 +249,28 @@ function bodySvg(a: BirdArt): string {
   }
 }
 
+// Each drawing sits a little off-centre in its shared tile (long tails pull
+// left, bills push right). Shift it so the bird itself, not the tile, is centred.
+const birdCentering: Record<BirdModel, number> = {
+  robin: 38,
+  dove: 32,
+  beeeater: 12,
+  kingfisher: -5,
+  coucal: 22,
+  myna: 7,
+  stilt: -29,
+  lapwing: -1,
+  cormorant: -22,
+  grebe: -2,
+  starling: 8,
+  kite: 13,
+  swamphen: 0,
+  bulbul: 3,
+};
+
 export function birdSvg(art: BirdArt): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 260" role="presentation" preserveAspectRatio="xMidYMid meet">${bodySvg(art)}</svg>`;
+  const shift = birdCentering[art.model];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 260" role="presentation" preserveAspectRatio="xMidYMid meet"><g transform="translate(${shift} 0)">${bodySvg(art)}</g></svg>`;
 }
 
 export function patternUrl(bird: DiaryBird): string {
@@ -277,113 +298,127 @@ export function patternUrl(bird: DiaryBird): string {
 export const diaryBirds: DiaryBird[] = [
   {
     name: 'Indian Robin',
+    localName: 'कजरा',
     scientificName: 'Copsychus fulicatus',
     where: 'Jungle Safari Park',
-    note: 'A slim, upright bird on open ground and low shrubs.',
+    note: 'Small, slim bird. Dark body with a red-brown belly and a tail it flicks up.',
     paper: '#e84393', motif: '#8b1b5a', motifAccent: '#ff9ec4', pattern: 'roses',
     art: { model: 'robin', body: '#2a2533', head: '#2a2533', belly: '#b44b2f', wing: '#2a2533', beak: '#2a2533', legs: '#393343', accent: '#fff4dd' },
   },
   {
     name: 'Laughing Dove',
+    localName: 'छोटी फाख्ता',
     scientificName: 'Spilopelia senegalensis',
     where: 'Jungle Safari Park',
-    note: 'A soft, familiar coo from trees and hedges around the city.',
+    note: 'Small brown dove with black spots on its neck. Its soft coo repeats in gardens and hedges.',
     paper: '#f3a64b', motif: '#a8551b', motifAccent: '#ffe08a', pattern: 'marigold',
     art: { model: 'dove', body: '#c78d68', head: '#d9a885', wing: '#a5684c', beak: '#4c3b37', legs: '#b05e45', accent: '#3a2a28' },
   },
   {
     name: 'Red-vented Bulbul',
+    localName: 'बुलबुल',
     scientificName: 'Pycnonotus cafer',
     where: 'Gulab Bagh · Lake Pichola',
-    note: 'A dark-headed bulbul with a white rump and a flash of red beneath the tail.',
+    note: 'Black head and brown body. A white patch near the tail and a red patch under it.',
     paper: '#d96b4f', motif: '#7d2f22', motifAccent: '#ffd9a0', pattern: 'leaves',
     art: { model: 'bulbul', body: '#6b4a3a', head: '#211c26', wing: '#573b2f', belly: '#c39a7c', beak: '#1e1b28', legs: '#3b3340', accent: '#c8402f' },
   },
   {
     name: 'Asian Green Bee-eater',
+    localName: 'सुरवा',
     scientificName: 'Merops orientalis',
     where: 'Jungle Safari Park',
-    note: 'A flash of green as it sallies after insects from a perch.',
+    note: 'Green body and long tail feathers. Sits on a perch and flies out to catch insects.',
     paper: '#16a6a0', motif: '#0b5e68', motifAccent: '#b9f0cf', pattern: 'leaves',
     art: { model: 'beeeater', body: '#4cc274', head: '#5bcd82', wing: '#2f9a68', beak: '#26262e', legs: '#4b4a3f', eye: '#f7f3e7', accent: '#273a46' },
   },
   {
     name: 'White-throated Kingfisher',
+    localName: 'मछमार',
     scientificName: 'Halcyon smyrnensis',
     where: 'Fateh Sagar',
-    note: 'Not tied to water — often perches on wires and hunts insects.',
+    note: 'Blue body, rusty head and a long red beak. Often sits on wires, far from water.',
     paper: '#f3d34a', motif: '#c26220', motifAccent: '#e8893a', pattern: 'spots',
     art: { model: 'kingfisher', body: '#217fbd', head: '#8d5a42', wing: '#1768a1', beak: '#d44530', legs: '#c04a32', accent: '#fff4e0' },
   },
   {
     name: 'Greater Coucal',
+    localName: 'कुकड़ी',
     scientificName: 'Centropus sinensis',
     where: 'Lake Pichola · Gulab Bagh',
-    note: 'A long-tailed cuckoo that slips through tall grass and bamboo.',
+    note: 'Long tail, black body and brown wings. Walks through grass and bamboo.',
     paper: '#e24a3e', motif: '#8e2028', motifAccent: '#ffd39b', pattern: 'waves',
     art: { model: 'coucal', body: '#171622', wing: '#904522', beak: '#2d2326', legs: '#39302e', eye: '#c8402f', accent: '#c77a3e' },
   },
   {
     name: 'Bank Myna',
+    localName: 'नदी मैना',
     scientificName: 'Acridotheres ginginianus',
     where: 'Lake Pichola · Nela Talab',
-    note: 'A myna of open ground and the edges of water.',
+    note: 'Dark bird with an orange beak and orange skin around the eye. Stands on open ground near water.',
     paper: '#7b5bc4', motif: '#3e2a80', motifAccent: '#f2a8dd', pattern: 'lattice',
     art: { model: 'myna', body: '#4b475a', head: '#2f2c3a', wing: '#383344', beak: '#e3912b', legs: '#d68c31', accent: '#e3912b' },
   },
   {
     name: 'Black-winged Stilt',
+    localName: 'लंबी टाँग वाला पक्षी',
     scientificName: 'Himantopus himantopus',
     where: 'Fateh Sagar',
-    note: 'Long pink legs make this wader easy to pick out in shallow water.',
+    note: 'Black and white bird on very long pink legs. Uses its thin beak to feed in shallow water.',
     paper: '#2fa9c6', motif: '#116078', motifAccent: '#ffe7a3', pattern: 'waves',
     art: { model: 'stilt', body: '#f7f3e7', head: '#272433', wing: '#292637', beak: '#292637', legs: '#e57b94', eye: '#e0503f' },
   },
   {
     name: 'Red-wattled Lapwing',
+    localName: 'टीटू',
     scientificName: 'Vanellus indicus',
     where: 'Fateh Sagar · Menar',
-    note: 'A loud, long-legged lapwing of open ground and lake edges.',
+    note: 'Black head and chest, white line on the neck, red beak. Calls loudly near open water.',
     paper: '#4f8f6a', motif: '#235c41', motifAccent: '#ffe0a3', pattern: 'lattice',
     art: { model: 'lapwing', body: '#8a6a4f', head: '#1c1a22', wing: '#6d513c', belly: '#f7f3e7', beak: '#d44530', legs: '#d9a13a', accent: '#f7f3e7' },
   },
   {
     name: 'Little Cormorant',
+    localName: 'पनकौआ',
     scientificName: 'Microcarbo niger',
     where: 'Fateh Sagar · Menar',
-    note: 'A small dark diver that perches with wings half spread to dry.',
+    note: 'Small dark bird with a short hooked beak. Sits with its wings open to dry.',
     paper: '#ef6a8b', motif: '#a02b52', motifAccent: '#ffd0a8', pattern: 'roses',
     art: { model: 'cormorant', body: '#191a24', wing: '#303143', beak: '#3e3c31', legs: '#4c463a', eye: '#4fb08a' },
   },
   {
     name: 'Little Grebe',
+    localName: 'डुबकी',
     scientificName: 'Tachybaptus ruficollis',
     where: 'Menar',
-    note: 'A small diving bird that vanishes underwater when disturbed.',
+    note: 'Small round brown bird with a yellow beak. Dives under water when disturbed.',
     paper: '#59b85b', motif: '#266b3a', motifAccent: '#d9f2a4', pattern: 'leaves',
     art: { model: 'grebe', body: '#7b6248', head: '#694e3b', wing: '#917350', beak: '#e2b441', legs: '#5c4b3c', accent: '#e8c68c' },
   },
   {
     name: 'Rosy Starling',
+    localName: 'गुलाबी मैना',
     scientificName: 'Pastor roseus',
     where: 'Roop Sagar',
-    note: 'A rosy-pink visitor that gathers in noisy flocks.',
+    note: 'Pink body with black head, wings and tail. Comes in noisy groups.',
     paper: '#e0559b', motif: '#8d1f63', motifAccent: '#ffd166', pattern: 'marigold',
     art: { model: 'starling', body: '#dd8da6', head: '#1e1b28', wing: '#c4718d', beak: '#2a232b', legs: '#3a3038' },
   },
   {
     name: 'Black Kite',
+    localName: 'चील',
     scientificName: 'Milvus migrans',
     where: 'Lake Pichola · Gulab Bagh',
-    note: 'Broad wings and a forked tail over the city.',
+    note: 'Big bird with wide wings and a forked tail. Circles over the city and calls often.',
     paper: '#f07a36', motif: '#a13e1c', motifAccent: '#ffe0a3', pattern: 'lattice',
     art: { model: 'kite', body: '#5b4635', head: '#8c7860', wing: '#473629', beak: '#d9a13a', legs: '#d9a13a', eye: '#e9d08a' },
   },
   {
     name: 'Gray-headed Swamphen',
+    localName: 'जलकुकड़ी',
     scientificName: 'Porphyrio poliocephalus',
     where: 'Udaan Park',
-    note: 'A large purple rail with a red beak, keeping to reeds and wetland edges.',
+    note: 'Large purple bird with a red beak and long red legs. Stays in reeds and at the water edge.',
     paper: '#4f77d8', motif: '#233989', motifAccent: '#a8e3ff', pattern: 'spots',
     art: { model: 'swamphen', body: '#4d51a8', head: '#6268bd', wing: '#3c4089', beak: '#e14a42', legs: '#e14a42', eye: '#d34a3a' },
   },

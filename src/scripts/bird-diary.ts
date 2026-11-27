@@ -53,7 +53,12 @@ if (slides.length && carousel && stage && nextButton && prevButton) {
   prevButton.addEventListener('click', () => show(index - 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
 
-  carousel.addEventListener('keydown', (event) => {
+  // Arrow keys work from page load. A listener on the carousel only fired once
+  // focus had moved inside it, which meant clicking Next first.
+  window.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
     if (event.key === 'ArrowRight') {
       event.preventDefault();
       show(index + 1);
