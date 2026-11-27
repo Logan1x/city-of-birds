@@ -17,23 +17,23 @@ const canonical = Astro.site ? new URL('/birds-of-udaipur/', Astro.site) : undef
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#fff8eb" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="A field diary of fourteen birds recorded around Udaipur, each one a hand-drawn paper cut-out." />
-    <title>Birds of Udaipur — a folded field diary</title>
+    <meta name="description" content="Fourteen birds recorded around Udaipur, each with an original hand-drawn illustration." />
+    <title>Birds of Udaipur</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:title" content="Birds of Udaipur — a folded field diary" />
-    <meta property="og:description" content="Fourteen birds, one little book. Turn the page to meet each paper cut-out." />
+    <meta property="og:title" content="Birds of Udaipur" />
+    <meta property="og:description" content="Meet fourteen birds recorded around Udaipur." />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={Astro.site ? new URL('/social-card.png', Astro.site) : '/social-card.png'} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Birds of Udaipur field diary" />
+    <meta property="og:image:alt" content="Birds of Udaipur" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="diary-page">
-    <a href="#diary-main" class="skip-link">Skip to the diary</a>
+    <a href="#diary-main" class="skip-link">Skip to the birds</a>
     <header class="diary-header container">
       <a class="brand" href="/">
         <span class="brand-mark"><Icon name="bird" size={33} /></span>
@@ -44,12 +44,11 @@ const canonical = Astro.site ? new URL('/birds-of-udaipur/', Astro.site) : undef
 
     <main id="diary-main">
       <section class="diary-intro container" aria-labelledby="diary-title">
-        <p class="diary-eyebrow">Udaipur · a folded field diary</p>
-        <h1 id="diary-title">Fourteen birds.<br />One little book.</h1>
-        <p class="intro-copy">Press next to turn the page. Each bird is a hand-drawn paper cut-out placed onto the page.</p>
+        <p class="diary-eyebrow">Fourteen birds</p>
+        <h1 id="diary-title">Birds of Udaipur.</h1>
       </section>
 
-      <section class="carousel container" aria-roledescription="carousel" aria-label="Birds of Udaipur field diary">
+      <section class="carousel container" aria-roledescription="carousel" aria-label="Birds of Udaipur">
         <div class="carousel-stage" id="diary-stage">
           {diaryBirds.map((bird, index) => (
             <div
@@ -85,13 +84,13 @@ const canonical = Astro.site ? new URL('/birds-of-udaipur/', Astro.site) : undef
             <span data-next-label>Next bird</span><span class="arrow-glyph" aria-hidden="true">→</span>
           </button>
         </div>
-        <p class="carousel-hint">Swipe the page or use the ← → keys to turn it.</p>
+        <p class="carousel-hint">Swipe or use the ← → keys.</p>
         <p class="sr-only" id="diary-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </section>
     </main>
 
     <footer class="diary-footer container">
-      <p>Bird names and locations come from City of Birds observations around Udaipur. Paper cut-outs drawn for this diary. <a href="/">Back to the birding guide</a>.</p>
+      <p>Bird names and locations from City of Birds observations around Udaipur. Illustrations drawn for this site. <a href="/">Back to the birding guide</a>.</p>
     </footer>
 
     <script src="../scripts/bird-diary.ts"></script>

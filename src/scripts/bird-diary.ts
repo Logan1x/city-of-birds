@@ -44,7 +44,7 @@ if (slides.length && carousel && stage && nextButton && prevButton) {
 
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
     if (nextLabel) nextLabel.textContent = index === slides.length - 1 ? 'First bird' : 'Next bird';
-    if (liveStatus) liveStatus.textContent = `Page ${index + 1} of ${slides.length}. ${nameOf(slides[index])}.`;
+    if (liveStatus) liveStatus.textContent = `Bird ${index + 1} of ${slides.length}. ${nameOf(slides[index])}.`;
 
     window.setTimeout(() => slides[previousIndex]?.classList.remove('is-leaving'), 500);
   };
