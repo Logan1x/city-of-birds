@@ -72,14 +72,14 @@ const canonical = Astro.site ? new URL('/birds-of-udaipur/', Astro.site) : undef
         </div>
 
         <div class="carousel-controls">
-          <button class="nav-button nav-button--prev" type="button" aria-label="Previous bird" data-prev>←</button>
+          <button class="nav-button nav-button--prev" type="button" aria-label="Previous bird" data-prev><Icon name="arrow" size={19} /></button>
           <div class="progress" role="group" aria-label="Choose a bird">
             {diaryBirds.map((bird, index) => (
               <button class="progress-button" type="button" data-go={index} aria-label={`Bird ${index + 1}: ${bird.name}`} aria-current={index === 0 ? 'true' : 'false'}></button>
             ))}
           </div>
           <button class="nav-button nav-button--next" type="button" data-next>
-            <span data-next-label>Next bird</span><span class="arrow-glyph" aria-hidden="true">→</span>
+            <span data-next-label>Next bird</span><Icon name="arrow" size={19} class="arrow-glyph" />
           </button>
         </div>
         <p class="carousel-hint">Swipe or use the ← → keys.</p>

@@ -298,7 +298,7 @@ export function patternUrl(bird: DiaryBird): string {
 export const diaryBirds: DiaryBird[] = [
   {
     name: 'Indian Robin',
-    localName: 'कजरा',
+    localName: 'कलचुरी',
     scientificName: 'Copsychus fulicatus',
     where: 'Jungle Safari Park',
     note: 'Small, slim bird. Dark body with a red-brown belly and a tail it flicks up.',
@@ -307,7 +307,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Laughing Dove',
-    localName: 'छोटी फाख्ता',
+    localName: 'छोटा फाख्ता',
     scientificName: 'Spilopelia senegalensis',
     where: 'Jungle Safari Park',
     note: 'Small brown dove with black spots on its neck. Its soft coo repeats in gardens and hedges.',
@@ -316,7 +316,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Red-vented Bulbul',
-    localName: 'बुलबुल',
+    localName: 'गुलदुम बुलबुल',
     scientificName: 'Pycnonotus cafer',
     where: 'Gulab Bagh · Lake Pichola',
     note: 'Black head and brown body. A white patch near the tail and a red patch under it.',
@@ -325,7 +325,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Asian Green Bee-eater',
-    localName: 'सुरवा',
+    localName: 'हरा पतरंगा',
     scientificName: 'Merops orientalis',
     where: 'Jungle Safari Park',
     note: 'Green body and long tail feathers. Sits on a perch and flies out to catch insects.',
@@ -334,7 +334,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'White-throated Kingfisher',
-    localName: 'मछमार',
+    localName: 'सफ़ेद छाती किलकिला',
     scientificName: 'Halcyon smyrnensis',
     where: 'Fateh Sagar',
     note: 'Blue body, rusty head and a long red beak. Often sits on wires, far from water.',
@@ -343,7 +343,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Greater Coucal',
-    localName: 'कुकड़ी',
+    localName: 'भारद्वाज',
     scientificName: 'Centropus sinensis',
     where: 'Lake Pichola · Gulab Bagh',
     note: 'Long tail, black body and brown wings. Walks through grass and bamboo.',
@@ -352,7 +352,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Bank Myna',
-    localName: 'नदी मैना',
+    localName: 'गंगा मैना',
     scientificName: 'Acridotheres ginginianus',
     where: 'Lake Pichola · Nela Talab',
     note: 'Dark bird with an orange beak and orange skin around the eye. Stands on open ground near water.',
@@ -361,7 +361,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Black-winged Stilt',
-    localName: 'लंबी टाँग वाला पक्षी',
+    localName: 'गजपांव',
     scientificName: 'Himantopus himantopus',
     where: 'Fateh Sagar',
     note: 'Black and white bird on very long pink legs. Uses its thin beak to feed in shallow water.',
@@ -370,7 +370,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Red-wattled Lapwing',
-    localName: 'टीटू',
+    localName: 'टिटहरी',
     scientificName: 'Vanellus indicus',
     where: 'Fateh Sagar · Menar',
     note: 'Black head and chest, white line on the neck, red beak. Calls loudly near open water.',
@@ -379,7 +379,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Little Cormorant',
-    localName: 'पनकौआ',
+    localName: 'छोटा पनकौवा',
     scientificName: 'Microcarbo niger',
     where: 'Fateh Sagar · Menar',
     note: 'Small dark bird with a short hooked beak. Sits with its wings open to dry.',
@@ -388,7 +388,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Little Grebe',
-    localName: 'डुबकी',
+    localName: 'छोटी पनडुब्बी',
     scientificName: 'Tachybaptus ruficollis',
     where: 'Menar',
     note: 'Small round brown bird with a yellow beak. Dives under water when disturbed.',
@@ -415,7 +415,7 @@ export const diaryBirds: DiaryBird[] = [
   },
   {
     name: 'Gray-headed Swamphen',
-    localName: 'जलकुकड़ी',
+    localName: 'जामुनी जलमुर्गी',
     scientificName: 'Porphyrio poliocephalus',
     where: 'Udaan Park',
     note: 'Large purple bird with a red beak and long red legs. Stays in reeds and at the water edge.',

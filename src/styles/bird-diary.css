@@ -286,6 +286,7 @@ body.diary-page.js-enabled .diary-footer { flex: 0 0 auto; }
   font-size: 1.3rem;
 }
 .nav-button--prev:hover { background: #e9e4fb; }
+.nav-button--prev svg { transform: rotate(180deg); }
 .nav-button--next {
   gap: 14px;
   padding: 11px 20px 11px 24px;
@@ -296,7 +297,7 @@ body.diary-page.js-enabled .diary-footer { flex: 0 0 auto; }
   box-shadow: 0 8px 18px -10px rgba(85, 73, 222, 0.9);
 }
 .nav-button--next:hover { background: var(--indigo-deep); }
-.nav-button--next .arrow-glyph { font-size: 1.2rem; line-height: 1; }
+.nav-button--next .arrow-glyph { flex: 0 0 auto; }
 
 .progress { display: flex; align-items: center; gap: 6px; }
 .progress-button {

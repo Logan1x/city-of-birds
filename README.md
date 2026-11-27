@@ -17,7 +17,7 @@ Open the URL printed by Astro. The current workspace preview is at `http://local
 
 `/birds-of-udaipur` is a separate one-screen carousel page: fourteen birds recorded around Udaipur, each shown as an original hand-drawn SVG that settles into place as you move between birds. The Next button sits at the bottom; arrows, swipe (which follows the finger), and the progress dots also move between birds. With JavaScript disabled the birds stack and stay readable, and motion is reduced for `prefers-reduced-motion`.
 
-- `src/data/bird-diary.ts`: bird names, scientific names, local locations, drawings, and patterned paper tiles.
+- `src/data/bird-diary.ts`: bird names, Hindi names from eBird’s Hindi taxonomy, identification notes, drawings, and patterned paper tiles.
 - `src/pages/birds-of-udaipur.astro`: carousel markup and metadata.
 - `src/styles/bird-diary.css` and `src/scripts/bird-diary.ts`: the page turn, cut-out placement, and swipe.
 
