@@ -204,10 +204,11 @@ summary::-webkit-details-marker { display: none; }
   .brand-mark { width: 44px; height: 44px; }
   .brand-mark svg { width: 29px; }
   .brand { gap: 9px; }
-  .brand-name { font-size: 1.5rem; }
-  .brand-descriptor { font-size: 0.54rem; margin-top: 6px; }
-  .site-header nav { gap: 14px; }
-  .site-header nav a { font-size: 0.72rem; }
+  .brand-name { font-size: clamp(1.3rem, 5.5vw, 1.5rem); }
+  .site-header .brand-descriptor { display: none; }
+  .site-header nav { gap: 10px; }
+  .site-header nav a { font-size: 0.7rem; white-space: nowrap; gap: 5px; }
+  .site-header nav a svg { display: none; }
   .site-header nav .nav-secondary { display: none; }
   .hero { grid-template-columns: 1fr; padding-top: 30px; padding-bottom: 43px; gap: 40px; }
   .hero-copy { max-width: 520px; }
@@ -250,6 +251,9 @@ summary::-webkit-details-marker { display: none; }
   .habitat-label { font-size: 0.68rem; }
 }
 @media (max-width: 374px) {
+  .site-header .brand-name { font-size: 1.05rem; white-space: nowrap; }
+  .site-header nav { gap: 6px; }
+  .site-header nav a { font-size: 0.62rem; }
   .filter-button { padding-inline: 10px; font-size: 0.67rem; }
   .filter-button svg { width: 14px; }
   .hero h1 { font-size: 3.65rem; }
